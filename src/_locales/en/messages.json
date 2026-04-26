@@ -1,0 +1,55 @@
+{
+  "ext_name": { "message": "CodeTint" },
+  "ext_description": { "message": "Pick, copy, and convert colors to CSS, Tailwind, Android XML, iOS, and Flutter." },
+  "cmd_open_popup": { "message": "Open CodeTint popup" },
+  "cmd_pick_color": { "message": "Pick color and copy in selected format" },
+  "cmd_convert_format": { "message": "Open converter overlay" },
+
+  "settings_suffix": { "message": " — Settings" },
+  "output_format": { "message": "Output format" },
+  "last_copied_preview": { "message": "Last copied preview" },
+  "copy": { "message": "Copy" },
+  "copied": { "message": "Copied!" },
+  "recent_colors": { "message": "Recent colors" },
+  "clear": { "message": "Clear" },
+  "shortcuts": { "message": "Shortcuts" },
+  "change": { "message": "Change" },
+  "no_color_yet": { "message": "No color yet" },
+  "no_recent_colors": { "message": "No recent colors" },
+  "no_commands": { "message": "No commands" },
+  "shortcuts_error": { "message": "Could not load shortcuts." },
+  "open_popup": { "message": "Open popup" },
+  "not_set": { "message": "Not set" },
+  "copy_color_code": { "message": "Copy color code" },
+  "find_codetint_useful": { "message": "Find CodeTint useful?" },
+  "are_you_developer": { "message": "Are you a developer?" },
+  "yes": { "message": "Yes" },
+  "no": { "message": "No" },
+  "sponsor_github": { "message": "Sponsor on GitHub" },
+  "buy_me_coffee": { "message": "Buy me a coffee" },
+
+  "toast_canceled": { "message": "Canceled" },
+  "toast_click_to_start": { "message": "Click anywhere to start picker" },
+  "toast_eyedropper_error": { "message": "Eyedropper error" },
+  "toast_clipboard_empty": { "message": "Clipboard is empty" },
+  "toast_no_color_found": { "message": "No color found in clipboard" },
+  "toast_write_failed": { "message": "Clipboard write failed" },
+  "toast_copied": {
+    "message": "Copied $VALUE$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "toast_converted": {
+    "message": "Converted: $VALUE$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "toast_error": {
+    "message": "Error: $VALUE$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+
+  "blocked_default": { "message": "This page doesn't allow extensions to run. Try again on a normal webpage." },
+  "blocked_chrome": { "message": "Internal pages like chrome://newtab and Settings are blocked." },
+  "blocked_webstore": { "message": "Chrome Web Store pages are blocked." },
+  "blocked_file": { "message": "file:// pages are blocked by default. Enable 'Allow access to file URLs' in the extension settings." },
+  "blocked_unknown": { "message": "This page restricts script injection. Try again on a normal webpage." }
+}

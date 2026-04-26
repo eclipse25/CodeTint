@@ -1,0 +1,53 @@
+{
+  "ext_name": { "message": "CodeTint" },
+  "ext_description": { "message": "화면의 색상을 선택하고 CSS, Tailwind, Android XML, iOS, Flutter 형식으로 복사하세요." },
+  "cmd_open_popup": { "message": "CodeTint 팝업 열기" },
+  "cmd_pick_color": { "message": "색상 선택 후 선택한 형식으로 복사" },
+  "cmd_convert_format": { "message": "색상 형식 변환기 열기" },
+
+  "settings_suffix": { "message": " — 설정" },
+  "output_format": { "message": "출력 형식" },
+  "last_copied_preview": { "message": "마지막 복사 미리보기" },
+  "copy": { "message": "복사" },
+  "copied": { "message": "복사됨!" },
+  "recent_colors": { "message": "최근 색상" },
+  "clear": { "message": "지우기" },
+  "shortcuts": { "message": "단축키" },
+  "change": { "message": "변경" },
+  "no_color_yet": { "message": "색상 없음" },
+  "no_recent_colors": { "message": "최근 색상 없음" },
+  "no_commands": { "message": "명령 없음" },
+  "shortcuts_error": { "message": "단축키를 불러올 수 없습니다." },
+  "open_popup": { "message": "팝업 열기" },
+  "not_set": { "message": "미설정" },
+  "copy_color_code": { "message": "색상 코드 복사" },
+  "find_codetint_useful": { "message": "CodeTint가 유용하셨나요?" },
+  "are_you_developer": { "message": "개발자이신가요?" },
+  "yes": { "message": "예" },
+  "no": { "message": "아니요" },
+
+  "toast_canceled": { "message": "취소됨" },
+  "toast_click_to_start": { "message": "클릭하여 색상 선택 시작" },
+  "toast_eyedropper_error": { "message": "색상 선택기 오류" },
+  "toast_clipboard_empty": { "message": "클립보드가 비어 있습니다" },
+  "toast_no_color_found": { "message": "클립보드에서 색상을 찾을 수 없습니다" },
+  "toast_write_failed": { "message": "클립보드 쓰기 실패" },
+  "toast_copied": {
+    "message": "$VALUE$ 복사됨",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "toast_converted": {
+    "message": "변환됨: $VALUE$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "toast_error": {
+    "message": "오류: $VALUE$",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+
+  "blocked_default": { "message": "이 페이지에서는 확장 프로그램을 실행할 수 없습니다. 일반 웹페이지에서 다시 시도해 주세요." },
+  "blocked_chrome": { "message": "chrome://newtab 등의 Chrome 내부 페이지는 차단됩니다." },
+  "blocked_webstore": { "message": "Chrome 웹 스토어 페이지는 차단됩니다." },
+  "blocked_file": { "message": "file:// 페이지는 기본적으로 차단됩니다. 확장 프로그램 설정에서 '파일 URL에 대한 액세스 허용'을 활성화해 주세요." },
+  "blocked_unknown": { "message": "이 페이지는 스크립트 실행을 제한합니다. 일반 웹페이지에서 다시 시도해 주세요." }
+}

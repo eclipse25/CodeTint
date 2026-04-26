@@ -1,5 +1,3 @@
-// sw.js (MV3) — Page Console Debug Only
-
 const RESTRICTED_SCHEMES = /^(chrome|chrome-search|edge|about):/i;
 const WEBSTORE_RE =
   /(^https:\/\/chromewebstore\.google\.)|(^https:\/\/chrome\.google\.com\/webstore)/i;
@@ -27,49 +25,39 @@ function setBadgeWarning(show, tabId) {
   }
 }
 
-// auto-clear after N ms (fallback in case popup didn't open)
 function clearBadgeSoon(tabId, ms = 2500) {
   try {
     setTimeout(() => setBadgeWarning(false, tabId), ms);
   } catch {}
 }
 
-/**
- * Notify the user via extension-side UI (popup banner + system notification + badge)
- * that the command can't run on the current page.
- */
 async function notifyBlocked({ cmd, url, tabId }) {
   const reason = getBlockReason(url) ?? "unknown";
 
-  let message =
-    "This page doesn't allow extensions to run. Try again on a normal webpage.";
-  if (reason === "chrome")
-    message = "Internal pages like chrome://newtab and Settings are blocked.";
-  else if (reason === "webstore")
-    message = "Chrome Web Store pages are blocked.";
-  else if (reason === "file")
-    message =
-      "file:// pages are blocked by default. Enable 'Allow access to file URLs' in the extension settings.";
-  else if (reason === "unknown")
-    message =
-      "This page restricts script injection. Try again on a normal webpage.";
+  const BLOCKED_MESSAGES = {
+    chrome: "blocked_chrome",
+    webstore: "blocked_webstore",
+    file: "blocked_file",
+    unknown: "blocked_unknown",
+  };
+  const msgKey = BLOCKED_MESSAGES[reason] ?? "blocked_default";
+  const message =
+    chrome.i18n.getMessage(msgKey) ||
+    chrome.i18n.getMessage("blocked_default") ||
+    "This page doesn't allow extensions to run.";
 
-  // 1) Ask the popup to show a banner
   await chrome.storage.session.set({
     codetint_blocked: { cmd, url, message, ts: Date.now() },
   });
 
-  // 2) Open the popup immediately (keyboard command → user gesture)
   try {
     await chrome.action.openPopup();
   } catch {}
 
-  // 3) Show tab-scoped badge briefly, then clear
   setBadgeWarning(true, tabId);
   clearBadgeSoon(tabId, 2500);
 }
 
-// Clear badge when user switches to an allowed page
 chrome.tabs.onActivated.addListener(async ({ tabId }) => {
   try {
     const tab = await chrome.tabs.get(tabId);
@@ -100,15 +88,12 @@ chrome.commands.onCommand.addListener(async (cmd) => {
     return;
   }
 
-  // ===== Normal flow on allowed http/https pages =====
   const payload = { cmd, ts: Date.now() };
 
-  // Clear any badge when we’re about to run successfully
   setBadgeWarning(false, tab.id);
 
   await ensureInjected(tab.id);
 
-  // Quietly log shortcut trigger (no-op if content script isn't present)
   await safeSendMessage(tab.id, { action: "debug-shortcut-log", payload });
 
   if (cmd === "pick-screen-color") {

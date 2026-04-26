@@ -546,3 +546,13 @@ textarea {
   min-width: 0; /* override previous 190px */
   box-sizing: border-box;
 }
+
+.blocked-banner {
+  background: #fff3cd;
+  color: #7c4a03;
+  border: 1px solid #ffe69c;
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin: 10px 0;
+  font-size: 12px;
+}

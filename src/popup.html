@@ -8,8 +8,8 @@
   </head>
   <body>
     <div class="card">
-      <h3><span class="badge">CodeTint</span> — Settings</h3>
-      <label for="profile">Output format</label>
+      <h3><span class="badge">CodeTint</span><span data-i18n="settings_suffix"> — Settings</span></h3>
+      <label for="profile" data-i18n="output_format">Output format</label>
       <select id="profile" class="sr-only" hidden aria-hidden="true">
         <option value="css-hex" data-desc="#RRGGBB" title="#RRGGBB">
           CSS Hex
@@ -81,28 +81,28 @@
       </div>
 
       <div class="row-label">
-        <span>Last copied preview</span>
-        <button id="copyPreview" class="link">Copy</button>
+        <span data-i18n="last_copied_preview">Last copied preview</span>
+        <button id="copyPreview" class="link" data-i18n="copy">Copy</button>
       </div>
 
       <!-- Last color -->
       <div class="row">
-        <div id="swatch" class="swatch" title="Last color"></div>
+        <div id="swatch" class="swatch"></div>
         <div id="preview" class="mono">—</div>
       </div>
 
       <!-- Recent colors -->
       <div class="row-label">
-        <span>Recent colors</span>
-        <button id="clearHistory" class="link">Clear</button>
+        <span data-i18n="recent_colors">Recent colors</span>
+        <button id="clearHistory" class="link" data-i18n="clear">Clear</button>
       </div>
 
       <div id="history" class="chips" aria-live="polite"></div>
 
       <!-- Shortcuts -->
       <div class="row-label">
-        <span>Shortcuts</span>
-        <button id="openShortcuts" class="link">Change</button>
+        <span data-i18n="shortcuts">Shortcuts</span>
+        <button id="openShortcuts" class="link" data-i18n="change">Change</button>
       </div>
 
       <div
@@ -118,6 +118,7 @@
           type="button"
           aria-controls="support-inline"
           aria-expanded="false"
+          data-i18n="find_codetint_useful"
         >
           Find CodeTint useful?
         </button>
@@ -129,19 +130,7 @@
         ></div>
       </div>
 
-      <div
-        id="blockedBanner"
-        style="
-          display: none;
-          background: #fff3cd;
-          color: #7c4a03;
-          border: 1px solid #ffe69c;
-          padding: 8px 10px;
-          border-radius: 8px;
-          margin: 10px 0 10px 0;
-          font-size: 12px;
-        "
-      ></div>
+      <div id="blockedBanner" class="blocked-banner" hidden></div>
     </div>
     <script type="module" src="popup.js"></script>
   </body>
