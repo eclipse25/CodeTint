@@ -1,0 +1,4 @@
+{
+  "ext_name": { "message": "CodeTint" },
+  "ext_description": { "message": "画面の色をスポイトで取得し、CSS・Tailwind・Android XML・iOS・Flutter 形式でコピーします。" }
+}

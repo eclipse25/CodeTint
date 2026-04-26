@@ -1,0 +1,4 @@
+{
+  "ext_name": { "message": "CodeTint" },
+  "ext_description": { "message": "Farben vom Bildschirm aufnehmen und in CSS, Tailwind, Android XML, iOS und Flutter konvertieren." }
+}
