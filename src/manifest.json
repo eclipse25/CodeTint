@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "CodeTint",
-  "version": "1.0.0",
-  "description": "Pick, copy, and convert colors to CSS, Tailwind, Android XML, iOS, and Flutter.",
+  "name": "__MSG_ext_name__",
+  "version": "1.1.0",
+  "description": "__MSG_ext_description__",
+  "default_locale": "en",
   "action": {
     "default_popup": "popup.html",
     "default_icon": { "128": "icons/codetint_icon_128.png" }
@@ -13,15 +14,15 @@
   "commands": {
     "_execute_action": {
       "suggested_key": { "default": "Alt+X", "mac": "Alt+X" },
-      "description": "Open CodeTint popup"
+      "description": "__MSG_cmd_open_popup__"
     },
     "pick-screen-color": {
       "suggested_key": { "default": "Alt+C" },
-      "description": "Pick color and copy in selected format"
+      "description": "__MSG_cmd_pick_color__"
     },
     "convert-color-format": {
       "suggested_key": { "default": "Alt+D" },
-      "description": "Open converter overlay"
+      "description": "__MSG_cmd_convert_format__"
     }
   },
   "web_accessible_resources": [
