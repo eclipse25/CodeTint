@@ -2,20 +2,20 @@
   if (window.__codetint_ready) return;
   window.__codetint_ready = true;
 
+  const t = (key, ...subs) => chrome.i18n.getMessage(key, subs) || key;
+  const TOAST_DURATION = 1600;
+
   // Expose shared utils (formatByProfile, sample, clamp255, makeColor) from lib/color.js
   let formatByProfile, sample, clamp255, makeColor;
 
-  // Load shared module and assign exported functions to module-scope bindings
   const ColorLibReady = import(chrome.runtime.getURL("lib/color.js")).then(
     (m) => {
       ({ formatByProfile, sample, clamp255, makeColor } = m);
     }
   );
 
-  // Register the message listener only in the top frame (avoid duplicate toasts/events in iframes)
   if (window === window.top) {
     chrome.runtime.onMessage.addListener(async (msg) => {
-      // Ensure color utils are loaded before using them
       await ColorLibReady;
 
       if (msg?.action === "debug-shortcut-log") {
@@ -42,12 +42,10 @@
 
           await navigator.clipboard.writeText(text);
           console.log(`[CodeTint] Picked ${sRGBHex} → Copied: ${text}`);
-          showToast(`Copied ${text}`, sRGBHex);
+          showToast(t("toast_copied", text), sRGBHex);
 
-          // Persist last color
           await chrome.storage.local.set({ last: color });
 
-          // Keep recent history (dedupe by hex, limit to 8)
           {
             const { history = [] } = await chrome.storage.local.get("history");
             const next = [
@@ -57,17 +55,15 @@
             await chrome.storage.local.set({ history: next });
           }
         } catch (e) {
-          const msg = e && e.message ? e.message : String(e);
+          const errMsg = e && e.message ? e.message : String(e);
 
-          // User canceled
-          if (/abort|canceled?/i.test(msg)) {
-            showToast("Canceled", "#000");
+          if (/abort|canceled?/i.test(errMsg)) {
+            showToast(t("toast_canceled"), "#000");
             return;
           }
 
-          // User gesture required → retry on the next click
-          if (/activation|gesture|user.?input|NotAllowedError/i.test(msg)) {
-            showToast("Click anywhere to start picker", "#000");
+          if (/activation|gesture|user.?input|NotAllowedError/i.test(errMsg)) {
+            showToast(t("toast_click_to_start"), "#000");
 
             const once = async () => {
               document.removeEventListener("pointerdown", once, true);
@@ -79,12 +75,10 @@
                 );
                 const text = formatByProfile(profile, color);
                 await navigator.clipboard.writeText(text);
-                showToast(`Copied ${text}`, sRGBHex);
+                showToast(t("toast_copied", text), sRGBHex);
 
-                // Persist last color
                 await chrome.storage.local.set({ last: color });
 
-                // Keep recent history (dedupe by hex, limit to 8)
                 const { history = [] } = await chrome.storage.local.get(
                   "history"
                 );
@@ -95,10 +89,11 @@
                 await chrome.storage.local.set({ history: next });
               } catch (err) {
                 const m2 = String(err?.message || err);
-                if (/abort|canceled?/i.test(m2)) showToast("Canceled", "#000");
+                if (/abort|canceled?/i.test(m2))
+                  showToast(t("toast_canceled"), "#000");
                 else {
                   console.debug("[CodeTint] Eyedropper error:", err);
-                  showToast("Eyedropper error", "#000");
+                  showToast(t("toast_eyedropper_error"), "#000");
                 }
               }
             };
@@ -107,16 +102,14 @@
             return;
           }
 
-          // Other errors
           console.debug("[CodeTint] Eyedropper error:", e);
-          showToast(`Error: ${e?.name || e?.message || "Unknown"}`, "#000");
+          showToast(t("toast_error", e?.name || e?.message || "Unknown"), "#000");
         }
       }
 
       // Alt+D → Convert clipboard color format
       if (msg?.action === "convert-color-format") {
         try {
-          // Prefer text provided by SW; fallback to direct clipboard read as a last resort
           let raw = (msg.text || "").trim();
           if (!raw) {
             try {
@@ -125,13 +118,13 @@
           }
 
           if (!raw) {
-            showToast("Clipboard is empty", "#000");
+            showToast(t("toast_clipboard_empty"), "#000");
             return;
           }
 
           const color = parseClipboardColor(raw);
           if (!color) {
-            showToast("No color found in clipboard", "#000");
+            showToast(t("toast_no_color_found"), "#000");
             return;
           }
 
@@ -142,15 +135,13 @@
 
           try {
             await navigator.clipboard.writeText(out);
-            showToast(`Converted: ${out}`, color.hex || "#000");
+            showToast(t("toast_converted", out), color.hex || "#000");
           } catch {
-            showToast("Clipboard write failed", color.hex || "#000");
+            showToast(t("toast_write_failed"), color.hex || "#000");
           }
 
-          // Persist last color
           await chrome.storage.local.set({ last: color });
 
-          // Keep recent history (dedupe by hex, limit to 8)
           {
             const { history = [] } = await chrome.storage.local.get("history");
             const next = [
@@ -161,7 +152,7 @@
           }
         } catch (e) {
           console.warn("[CodeTint] Convert error:", e);
-          showToast(`Error: ${e?.name || e?.message || "Unknown"}`, "#000");
+          showToast(t("toast_error", e?.name || e?.message || "Unknown"), "#000");
         }
       }
     });
@@ -212,14 +203,11 @@
       const css = fromRRGGBBAA(hex8);
       const android = fromAARRGGBB(hex8);
 
-      // If the string hints Android/XML formats, pick Android-style
       if (/android|xml|aarrggbb/i.test(s)) return android;
 
-      // If only one result is semi-transparent, prefer that one
       if (css.a !== 255 && android.a === 255) return css;
       if (android.a !== 255 && css.a === 255) return android;
 
-      // Default to CSS 8-digit
       return css;
     }
 
@@ -296,16 +284,13 @@
     return null;
   }
 
-  // Helpers (use shared clamp255/makeColor from lib/color.js)
   function fromShortHex(sh) {
-    // #RGB → #RRGGBB, #RGBA → #RRGGBBAA
     if (sh.length === 3) {
       const r = sh[0] + sh[0],
         g = sh[1] + sh[1],
         b = sh[2] + sh[2];
       return makeColor(parseInt(r, 16), parseInt(g, 16), parseInt(b, 16), 255);
     }
-    // 4-digit RGBA
     const r = sh[0] + sh[0],
       g = sh[1] + sh[1],
       b = sh[2] + sh[2],
@@ -327,7 +312,6 @@
   }
 
   function hslToRgba(h, s, l, a = 255) {
-    // H in degrees; s, l in [0, 1]
     const C = (1 - Math.abs(2 * l - 1)) * s;
     const Hp = (((h % 360) + 360) % 360) / 60;
     const X = C * (1 - Math.abs((Hp % 2) - 1));
@@ -422,17 +406,15 @@
     box.append(text, swatch);
     container.appendChild(box);
 
-    // Fade-in
     requestAnimationFrame(() => {
       box.style.opacity = "1";
       box.style.transform = "translateY(0)";
     });
 
-    // Auto-dismiss
     setTimeout(() => {
       box.style.opacity = "0";
       box.style.transform = "translateY(8px)";
       setTimeout(() => box.remove(), 180);
-    }, 1600);
+    }, TOAST_DURATION);
   }
 })();
